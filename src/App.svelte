@@ -1,6 +1,7 @@
 <script lang="ts">
+  import favicon from './assets/favicon.svg';
   import type { Result } from './modules/types';
-  import { fromBaseJuso, toBaseJuso } from '@tktb-tess/util-fns/basejuso';
+  import { fromBasejuso, toBasejuso } from '@tktb-tess/basejuso';
   import { encode, decode } from './modules/convert';
   import { onMount } from 'svelte';
 
@@ -10,12 +11,12 @@
 
   onMount(() => {
     Object.defineProperties(window, {
-      toBaseJuso: {
-        value: toBaseJuso,
+      toBasejuso: {
+        value: toBasejuso,
         enumerable: true,
       },
-      fromBaseJuso: {
-        value: fromBaseJuso,
+      fromBasejuso: {
+        value: fromBasejuso,
         enumerable: true,
       },
       encode: {
@@ -29,6 +30,10 @@
     });
   });
 </script>
+
+<svelte:head>
+  <link rel="icon" href={favicon} />
+</svelte:head>
 
 <main>
   <div class="textarea-cont">
