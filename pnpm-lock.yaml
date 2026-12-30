@@ -200,15 +200,18 @@ importers:
       '@tktb-tess/basejuso':
         specifier: ^0.1.1
         version: 0.1.1
-      '@tktb-tess/util-fns':
-        specifier: ^0.13.9
-        version: 0.13.9
       '@types/node':
         specifier: ^26.6.12
         version: 26.6.12
+      kiso.css:
+        specifier: ^1.2.5
+        version: 1.2.5
       svelte:
         specifier: ^5.63.0
         version: 5.63.0
+      svelte-check:
+        specifier: ^4.8.2
+        version: 4.8.2(picomatch@4.0.7)(svelte@5.63.0)(typescript@6.0.3)
       typescript:
         specifier: ^6.0.3
         version: 6.0.3
@@ -512,6 +515,10 @@ packages:
     peerDependencies:
       acorn: ^8.9.0
 
+  '@sveltejs/load-config@0.2.4':
+    resolution: {integrity: sha512-7DhNT+Yc8xTaWsMpTRokkpr1WBuI/LGK2EI+s5m2f/5YkfP2IhRP6e6fzf3Q5CeuwFmBD64rNWxPPVdtCpcybQ==}
+    engines: {node: '>= 18.0.0'}
+
   '@sveltejs/vite-plugin-svelte@7.4.0':
     resolution: {integrity: sha512-axdrLTE4UTT2j7DNJpinwn/ltwKsnwCd+16Bpk1QDrECqbnijL9PBxe4yBduXldJ8PmToGsp1lne+7gFMI+O8g==}
     engines: {node: ^20.19 || ^22.12 || >=24}
@@ -531,10 +538,6 @@ packages:
 
   '@tktb-tess/basejuso@0.1.1':
     resolution: {integrity: sha512-zP/zJHP6JrkWKNcbSkEcFWarDuWOOPicFFY9b2zJiN1jRS94Db8ECEdjuuYs752HyHbaDqatrikRtMfs0ZYj0w==}
-
-  '@tktb-tess/util-fns@0.13.9':
-    resolution: {integrity: sha512-G67ex7qx0XZeId/wGz7c8i+Dub8m5Dipn3tOTrx91JLUZHUItvuFSlDTT7PCV7iw7fqyujKlIIzjD/okeglRmg==}
-    engines: {node: '>=22', pnpm: '>=10'}
 
   '@tsrs/darwin-arm64@7.1.0':
     resolution: {integrity: sha512-n+Wyajwi6dKXjlyUS7Qh3LVUbJTgUEi1y6C+/s0hMt+zzq/E5F0gtqC8WhUHbxhJeYFR7XFD3TzZVO/hC6n3Qg==}
@@ -821,6 +824,10 @@ packages:
     resolution: {integrity: sha512-XWAtwJ6OHO+tj0EKCs0Y2UamnyOxseZWltU4x2U2wh8g4AigdjwvtUjvLP2tqkA/avxHEtzxNaqGq/YGNwckKg==}
     engines: {node: '>=18'}
 
+  chokidar@4.0.3:
+    resolution: {integrity: sha512-Qgzu8kfBvo+cA4962jnP1KkS6Dop5NS6g7R5LFYJr4b8Ub94PPQXUksCw9PvXoeXPRRddRNC5C1JQUR2SMGtnA==}
+    engines: {node: '>= 14.16.0'}
+
   convert-source-map@2.0.0:
     resolution: {integrity: sha512-Kvp459HrV2FEJ1CAsi1Ku+MY3kasH19TFykTz2xWmMeq6bk2NU3XXvfJ+Q61m0xktWwt+1HSYf3JZsTms3aRJg==}
 
@@ -885,6 +892,9 @@ packages:
 
   js-tokens@4.0.0:
     resolution: {integrity: sha512-RdJUflcE3cUzKiMqQgsCu06FPu9UdIJO0beYbPhHN4k6apgJtifcoCtT9bcxOpYBtpD2kCM6Sbzg4CausW/PKQ==}
+
+  kiso.css@1.2.5:
+    resolution: {integrity: sha512-P9LXbmLCBJ3zbWiDDh9FXwjKyu3YinQdnYV8eWwohR9ApERN+f0OHDK3QTu5k4f+VF1EYfQv6Odx8UDMifp8Rw==}
 
   lightningcss-android-arm64@1.33.0:
     resolution: {integrity: sha512-gEpRTalKdosp4Bb8qWtc2iOgE5SeIHlpS1up9bFq2wAyYhl1UdTObYiHe98zEM9SQvSoqQZ1IQD0JNpg3Ml5pg==}
@@ -973,6 +983,10 @@ packages:
   magic-string@1.5.3:
     resolution: {integrity: sha512-0sEF9Kk18C0lziFk/Dkn8b3q4pCSNp19gNJeWY1FfjMFAjIgq/PgGCq9qzwoTRSVNRkR+lNG0lM7wnsncgmB1w==}
 
+  mri@1.2.0:
+    resolution: {integrity: sha512-tzzskb3bG8LvYGFF/mDTpq3jpI6Q9wc3LEmBaghu+DdCssd1FakN7Bc0hVNmEyGq1bq3RgfkCb3cmQLpNPOroA==}
+    engines: {node: '>=4'}
+
   mrmime@2.0.1:
     resolution: {integrity: sha512-Y3wQdFg2Va6etvQ5I82yUhGdsKrcYox6p7FfL1LbK2J4V01F9TGlepTIhnK24t7koZibmg82KGglhA1XK5IsLQ==}
     engines: {node: '>=10'}
@@ -1046,6 +1060,14 @@ packages:
   react-is@17.0.2:
     resolution: {integrity: sha512-w2GsyukL62IJnlaff/nRegPQR94C/XXamvMWmSHRJ4y7Ts/4ocGRmTHvOs8PSE6pB3dWOrD/nueuU5sduBsQ4w==}
 
+  readdirp@4.1.2:
+    resolution: {integrity: sha512-GDhwkLfywWL2s6vEjyhri+eXmfH6j1L7JE27WhqLeYzoh/A3DBaYGEj2H/HFZCn/kMfim73FXxEJTw06WtxQwg==}
+    engines: {node: '>= 14.18.0'}
+
+  sade@1.8.1:
+    resolution: {integrity: sha512-xal3CZX1Xlo/k4ApwCFrHVACi9fBqJ7V+mwhBsuf/1IOKbBy098Fex+Wa/5QMubw09pSZ/u8EY8PWgevJsXp1A==}
+    engines: {node: '>=6'}
+
   sirv@3.0.2:
     resolution: {integrity: sha512-2wcC/oGxHis/BoHkkPwldgiPSYcpZK3JU28WoMVv55yHJgcZ8rlXvuG9iZggz+sU1d4bRgIGASwyWqjxu3FM0g==}
     engines: {node: '>=18'}
@@ -1056,6 +1078,14 @@ packages:
 
   std-env@4.3.0:
     resolution: {integrity: sha512-OtU/EgQ1kIm5KwqQpBC6ZEMXrZRui11w8zgfTWp8cdO9B8OaPsbA8bTHO2P+HNo1VlUTGMVBwPhydu6poeXiag==}
+
+  svelte-check@4.8.2:
+    resolution: {integrity: sha512-4r+Oc1KGMGNdlZxOADANFc53Mlqp0mMqo4JCpgAN512EQQ/5HeCZYJLKpFFOc+lBTkBWSJ/zTJ/PhdciMXM2ZQ==}
+    engines: {node: '>= 18.0.0'}
+    hasBin: true
+    peerDependencies:
+      svelte: ^4.0.0 || ^5.0.0
+      typescript: ^5.0.0 || ^6.0.0 || ^7.1.0
 
   svelte@5.63.0:
     resolution: {integrity: sha512-tCXMsu5zRW6DY8VEoHUhC+FQrrq9zNWW0/TijEaP4RJVYildSl2M5MwWtYyE+NPBS45/sI571jeT6OGDH5Ts5Q==}
@@ -1351,6 +1381,8 @@ snapshots:
     dependencies:
       acorn: 8.19.2
 
+  '@sveltejs/load-config@0.2.4': {}
+
   '@sveltejs/vite-plugin-svelte@7.4.0(@voidzero-dev/vite-plus-core@8.4.5000(@types/node@26.6.12)(typescript@6.0.3))(svelte@5.63.0)':
     dependencies:
       obug: 3.0.0
@@ -1374,8 +1406,6 @@ snapshots:
       '@testing-library/dom': 10.4.2
 
   '@tktb-tess/basejuso@0.1.1': {}
-
-  '@tktb-tess/util-fns@0.13.9': {}
 
   '@tsrs/darwin-arm64@7.1.0':
     optional: true
@@ -1567,6 +1597,10 @@ snapshots:
 
   chai@6.3.0: {}
 
+  chokidar@4.0.3:
+    dependencies:
+      readdirp: 4.1.2
+
   convert-source-map@2.0.0: {}
 
   dequal@2.0.3: {}
@@ -1607,6 +1641,8 @@ snapshots:
       '@types/estree': 1.0.11
 
   js-tokens@4.0.0: {}
+
+  kiso.css@1.2.5: {}
 
   lightningcss-android-arm64@1.33.0:
     optional: true
@@ -1668,6 +1704,8 @@ snapshots:
   magic-string@1.5.3:
     dependencies:
       '@jridgewell/sourcemap-codec': 1.6.0
+
+  mri@1.2.0: {}
 
   mrmime@2.0.1: {}
 
@@ -1749,6 +1787,12 @@ snapshots:
 
   react-is@17.0.2: {}
 
+  readdirp@4.1.2: {}
+
+  sade@1.8.1:
+    dependencies:
+      mri: 1.2.0
+
   sirv@3.0.2:
     dependencies:
       '@polka/url': 1.0.0-next.29
@@ -1758,6 +1802,19 @@ snapshots:
   source-map-js@1.3.0: {}
 
   std-env@4.3.0: {}
+
+  svelte-check@4.8.2(picomatch@4.0.7)(svelte@5.63.0)(typescript@6.0.3):
+    dependencies:
+      '@jridgewell/trace-mapping': 0.3.31
+      '@sveltejs/load-config': 0.2.4
+      chokidar: 4.0.3
+      fdir: 6.5.0(picomatch@4.0.7)
+      picocolors: 1.1.1
+      sade: 1.8.1
+      svelte: 5.63.0
+      typescript: 6.0.3
+    transitivePeerDependencies:
+      - picomatch
 
   svelte@5.63.0:
     dependencies:

@@ -2,23 +2,21 @@
   "name": "basejuso-playground",
   "version": "0.1.0",
   "private": true,
-  "files": [
-    "dist"
-  ],
   "type": "module",
   "scripts": {
     "dev": "vp dev",
     "build": "vp build",
     "preview": "vp preview",
     "build-preview": "pnpm run build && pnpm run preview",
-    "pack-dist": "pnpm run build && pnpm pack --out pkg/%s.tgz"
+    "check": "tsc && vp lint && svelte-check"
   },
   "devDependencies": {
     "@sveltejs/vite-plugin-svelte": "^7.4.0",
     "@tktb-tess/basejuso": "^0.1.1",
-    "@tktb-tess/util-fns": "^0.13.9",
     "@types/node": "^26.6.12",
+    "kiso.css": "^1.2.5",
     "svelte": "^5.63.0",
+    "svelte-check": "^4.8.2",
     "typescript": "^6.0.3",
     "vite-plus": "catalog:"
   },

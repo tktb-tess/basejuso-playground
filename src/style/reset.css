@@ -1,0 +1,34 @@
+@import 'kiso.css';
+
+body {
+  display: flow-root;
+  font-size: 1rem;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font: unset;
+  font-size: revert;
+}
+
+button,
+input:where([type='button'], [type='reset'], [type='submit']) {
+  cursor: pointer;
+  border: none;
+  appearance: none;
+}
+
+textarea,
+input:where(:not([type]), [type='text'], [type='number']) {
+  appearance: none;
+  border: none;
+}
+
+textarea {
+  resize: vertical;
+  min-block-size: 20rem;
+}

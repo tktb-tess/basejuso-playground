@@ -1,0 +1,46 @@
+@layer reset, theme, base, component;
+@import './font.css';
+@import './reset.css' layer(reset);
+
+@layer theme {
+  :root {
+    --color-side: light-dark(oklch(95% 0.024 255) oklch(25% 0.055 255));
+    --color-accent: light-dark(oklch(45% 0.115 255) oklch(84% 0.0803 255));
+
+    --default-font: 'inter-variable', 'noto-sans-jp', sans-serif;
+    --default-feature: 'calt', 'cv01', 'cv05', 'cv08', 'cv10', 'cv07', 'ss03';
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: light dark;
+  }
+
+  body {
+    font-family: var(--default-font);
+    font-feature-settings: var(--default-feature);
+  }
+}
+
+@layer components {
+  .btn-theme-1 {
+    background-color: var(--color-accent);
+    color: canvas;
+    padding: 0 0.5rem;
+    border: solid 1px var(--color-accent);
+    border-radius: 2px;
+
+    &:where(.hov:hover) {
+      @media (any-hover: hover) {
+        background-color: canvas;
+        color: var(--color-accent);
+      }
+    }
+
+    &:where(.foc:focus-visible) {
+      background-color: canvas;
+      color: var(--color-accent);
+    }
+  }
+}
