@@ -7,7 +7,7 @@ const Ok = <T>(value: T): Ok<T> => {
   return { success: true, value };
 };
 
-type Err<E = unknown> = {
+type Err<E> = {
   success: false;
   error: E;
 };

@@ -31,24 +31,73 @@
   <link rel="icon" href={favicon} />
 </svelte:head>
 
-<div>
+<div class="cntn-rt">
   <header></header>
-  <aside></aside>
+  <aside class="l"></aside>
   <main>
     <Form />
   </main>
-  <aside></aside>
+  <aside class="r"></aside>
   <footer></footer>
 </div>
 
 <style>
   @layer component {
-    main {
+    .cntn-rt {
+      display: grid;
+
+      grid-template-areas:
+        'h h h'
+        'l m r'
+        'f f f';
+
+      grid-template-columns:
+        minmax(min(18rem, 50%), 1fr)
+        minmax(0, 72rem)
+        minmax(min(18rem, 50%), 1fr);
+
+      @media (width < 80rem) {
+        grid-template-areas: 'h' 'm' 'f';
+        grid-template-columns: auto;
+      }
+
+      grid-template-rows: auto 1fr auto;
+    }
+
+    header,
+    aside,
+    footer {
+      background-color: var(--color-side);
+    }
+
+    header {
+      grid-area: h;
+      display: grid;
+      place-content: sefa center;
+    }
+
+    aside {
       display: flow-root;
-      max-width: 80rem;
-      margin-inline: auto;
-      background-color: var(--color-main);
+    }
+
+    .l {
+      grid-area: l;
+    }
+
+    .r {
+      grid-area: r;
+    }
+
+    footer {
+      grid-area: f;
+      display: flow-root;
+    }
+
+    main {
+      grid-area: m;
+      display: grid;
       padding-inline: 1rem;
+      gap: 1rem;
     }
   }
 </style>

@@ -4,8 +4,9 @@
 
 @layer theme {
   :root {
-    --color-side: light-dark(oklch(95% 0.024 255) oklch(25% 0.055 255));
-    --color-accent: light-dark(oklch(45% 0.115 255) oklch(84% 0.0803 255));
+    --color-side: light-dark(oklch(95% 0.024 255), oklch(25% 0.055 255));
+    --color-accent: light-dark(oklch(45% 0.115 255), oklch(84% 0.0803 255));
+    --color-border: light-dark(hsl(0 0 0 / 15%), hsl(0 0 100 / 15%));
 
     --default-font: 'inter-variable', 'noto-sans-jp', sans-serif;
     --default-feature: 'calt', 'cv01', 'cv05', 'cv08', 'cv10', 'cv07', 'ss03';
@@ -30,6 +31,9 @@
     padding: 0 0.5rem;
     border: solid 1px var(--color-accent);
     border-radius: 2px;
+    transition-property: color, background-color;
+    transition-timing-function: ease-in-out;
+    transition-duration: 90ms;
 
     &:where(.hov:hover) {
       @media (any-hover: hover) {
@@ -42,5 +46,11 @@
       background-color: canvas;
       color: var(--color-accent);
     }
+  }
+
+  .text-theme-1 {
+    border: solid 1px var(--color-border);
+    border-radius: 2px;
+    font-family: monospace;
   }
 }

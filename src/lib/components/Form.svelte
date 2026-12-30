@@ -7,85 +7,68 @@
   let decoded2 = $state<Result<string>>(Ok(''));
 </script>
 
-<div class="textarea-cont">
+<div class="textarea-x">
   <label for="text-input">Input</label>
-  <textarea id="text-input" bind:value={inputText}></textarea>
-  <p>{inputText.length * 16} bits</p>
-  <button
-    type="button"
-    onclick={async () => {
-      encoded = await encode(inputText);
-    }}
-  >
-    Encode
-  </button>
+  <textarea class="text-theme-1" id="text-input" bind:value={inputText}></textarea>
+</div>
+<p>{inputText.length * 16} bits</p>
+<button
+  class="btn-theme-1 hov foc"
+  type="button"
+  onclick={async () => {
+    encoded = await encode(inputText);
+  }}
+>
+  Encode
+</button>
+<div class="textarea-x">
   <label for="text-encoded">deflate-raw/Basejuso</label>
-  <textarea id="text-encoded" bind:value={encoded}></textarea>
-  <p>{encoded.length * 16} bits</p>
-  <button
-    onclick={async (ev) => {
-      ev.preventDefault();
-      try {
-        const value = await decode(encoded);
-        decoded2 = Ok(value);
-      } catch (e) {
-        console.error(e);
-        decoded2 = Err(e);
-      }
-    }}
-  >
-    Decode
-  </button>
-
+  <textarea class="text-theme-1" id="text-encoded" bind:value={encoded}></textarea>
+</div>
+<p>{encoded.length * 16} bits</p>
+<button
+  class="btn-theme-1 hov foc"
+  type="button"
+  onclick={async () => {
+    try {
+      const value = await decode(encoded);
+      decoded2 = Ok(value);
+    } catch (e) {
+      console.error(e);
+      decoded2 = Err(e);
+    }
+  }}
+>
+  Decode
+</button>
+<div class="textarea-x">
   <label for="text-decoded">Decoded</label>
   <textarea
+    class="text-theme-1"
     id="text-decoded"
     readonly
     value={decoded2.success ? decoded2.value : 'ERROR'}
   ></textarea>
-  <p>{decoded2.success ? decoded2.value.length * 16 : 0} bits</p>
 </div>
+<p>{decoded2.success ? decoded2.value.length * 16 : 0} bits</p>
 
 <style>
   @layer component {
-    textarea {
-      resize: none;
-      font-family: monospace;
-      height: 14rem;
-      border: solid 1px #00000030;
-      border-radius: 4px;
-      width: 100%;
-      padding: 0.25rem;
-    }
-
-    .textarea-cont {
+    .textarea-x {
       display: grid;
-      gap: 1rem;
-      min-height: 100lvh;
-      place-content: center;
+      gap: 0.125rem;
+
+      > label {
+        text-align: center;
+      }
     }
 
-    label,
     p {
       text-align: center;
     }
 
     button {
-      background-color: light-dark(hsl(270 90 10), hsl(270 90 95));
-      color: Canvas;
-      border-radius: 4px;
-      cursor: pointer;
-      transition-property: opacity;
-      transition-duration: 120ms;
-      transition-timing-function: cubic-bezier(0.25, 0, 0, 1);
-      align-self: center;
-      padding: 0.25rem 1rem;
-
-      @media (any-hover: hover) {
-        &:hover {
-          opacity: 0.75;
-        }
-      }
+      justify-self: safe center;
     }
   }
 </style>
