@@ -2,10 +2,11 @@ import './app.css';
 import { mount } from 'svelte';
 import App from './App.svelte';
 
-const target = document.getElementById('app');
+const target = document.getElementById('spa-root');
 
 if (!(target instanceof HTMLDivElement)) {
-  throw TypeError('unexpected');
+  throw TypeError('!');
 }
 
-export default mount(App, { target });
+const app = mount(App, { target });
+export default app;

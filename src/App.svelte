@@ -62,10 +62,7 @@
         } catch (error) {
           if (error instanceof Error) {
             const { name, stack, cause, message } = error;
-            console.error(
-              [name, message, stack ?? ''].join('\n') + '\n',
-              cause,
-            );
+            console.error([name, message, stack ?? ''].join('\n') + '\n', cause);
           } else {
             const tag = Object.prototype.toString.call(error);
             console.error(tag, error);
