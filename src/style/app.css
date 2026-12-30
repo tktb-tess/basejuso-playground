@@ -52,5 +52,6 @@
     border: solid 1px var(--color-border);
     border-radius: 2px;
     font-family: monospace;
+    padding-inline: 0.3em;
   }
 }

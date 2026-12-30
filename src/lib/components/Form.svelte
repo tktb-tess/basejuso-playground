@@ -10,8 +10,8 @@
 <div class="textarea-x">
   <label for="text-input">Input</label>
   <textarea class="text-theme-1" id="text-input" bind:value={inputText}></textarea>
+  <p>{inputText.length * 16} bits</p>
 </div>
-<p>{inputText.length * 16} bits</p>
 <button
   class="btn-theme-1 hov foc"
   type="button"
@@ -24,8 +24,8 @@
 <div class="textarea-x">
   <label for="text-encoded">deflate-raw/Basejuso</label>
   <textarea class="text-theme-1" id="text-encoded" bind:value={encoded}></textarea>
+  <p>{encoded.length * 16} bits</p>
 </div>
-<p>{encoded.length * 16} bits</p>
 <button
   class="btn-theme-1 hov foc"
   type="button"
@@ -49,14 +49,14 @@
     readonly
     value={decoded2.success ? decoded2.value : 'ERROR'}
   ></textarea>
+  <p>{decoded2.success ? decoded2.value.length * 16 : 0} bits</p>
 </div>
-<p>{decoded2.success ? decoded2.value.length * 16 : 0} bits</p>
 
 <style>
   @layer component {
     .textarea-x {
       display: grid;
-      gap: 0.125rem;
+      gap: 0.25rem;
 
       > label {
         text-align: center;

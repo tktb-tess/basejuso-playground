@@ -2,6 +2,7 @@
   import favicon from './lib/assets/favicon.svg';
   import { fromBasejuso, toBasejuso } from '@tktb-tess/basejuso';
   import { encode, decode } from './lib/modules/convert';
+  import { APP_NAME } from './lib/modules/const';
   import Form from './lib/components/Form.svelte';
   import { onMount } from 'svelte';
 
@@ -29,10 +30,13 @@
 
 <svelte:head>
   <link rel="icon" href={favicon} />
+  <title>{APP_NAME}</title>
 </svelte:head>
 
 <div class="cntn-rt">
-  <header></header>
+  <header>
+    <h1>{APP_NAME}</h1>
+  </header>
   <aside class="l"></aside>
   <main>
     <Form />
@@ -73,11 +77,22 @@
     header {
       grid-area: h;
       display: grid;
-      place-content: sefa center;
+      place-content: safe center;
+      block-size: 10rem;
+
+      > h1 {
+        font-size: 2.5rem;
+        font-weight: 250;
+        text-align: center;
+      }
     }
 
     aside {
       display: flow-root;
+
+      @media (width < 80rem) {
+        display: none;
+      }
     }
 
     .l {
@@ -96,7 +111,7 @@
     main {
       grid-area: m;
       display: grid;
-      padding-inline: 1rem;
+      padding: 4rem 1rem;
       gap: 1rem;
     }
   }
