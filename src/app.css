@@ -61,5 +61,6 @@
   body {
     display: flow-root;
     background-color: var(--color-bg);
+    font-size: 1rem;
   }
 }

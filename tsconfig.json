@@ -3,13 +3,13 @@
     "target": "es2024",
     "module": "esnext",
     "lib": ["es2024", "dom"],
-    "types": ["node"],
+    "types": ["vite-plus/client", "node"],
     "moduleResolution": "bundler",
     "moduleDetection": "force",
     "skipLibCheck": true,
     "noEmit": true,
     "allowImportingTsExtensions": true,
-    
+
     "strict": true,
     "verbatimModuleSyntax": true,
     "noUnusedLocals": true,
